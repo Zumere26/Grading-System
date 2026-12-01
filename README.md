@@ -19,3 +19,11 @@ Run `dotnet run` in your project folder, enter each student's name and score (0�
 | 70–79 | C |
 | 60–69 | D |
 | Below 60 | F |
+
+## About This Project
+
+This repository was created as a hands-on project while learning Git, GitHub, and C# workflows with the help of Gemini.
+
+## About This Project
+
+This repository was created as a hands-on project while learning Git, GitHub, and C# workflows with the help of Gemini.
