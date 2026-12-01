@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text;
 
 var students = new List<(string Name, double Score, string Grade)>();
 
@@ -47,6 +49,18 @@ else
 
     double average = total / students.Count;
     Console.WriteLine($"\nClass Average: {average:F1}% ({GetLetterGrade(average)})");
+
+    var csv = new StringBuilder();
+    csv.AppendLine("Name,Score,Grade");
+    foreach (var s in students)
+    {
+        string safeName = s.Name.Replace("\"", "\"\"");
+        csv.AppendLine($"\"{safeName}\",{s.Score:F1},{s.Grade}");
+    }
+    csv.AppendLine($"\"Class Average\",{average:F1},{GetLetterGrade(average)}");
+
+    File.WriteAllText("grades.csv", csv.ToString());
+    Console.WriteLine("Saved results to grades.csv");
 }
 
 static string GetLetterGrade(double score) => score switch
